@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faded Up — Men's Salon · Las Palmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f9f8f6;
+    --light: #f0ede8;
+    --rule: #e0ddd8;
+    --mid: #999;
+    --black: #000000;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-fine: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── TYPOGRAPHY HELPERS ─── */
+  .label {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 3.5rem;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, padding 0.3s;
+    backdrop-filter: blur(8px);
+  }
+  nav.scrolled { border-color: var(--rule); padding: 1.1rem 3.5rem; }
+
+  .nav-logo { text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+  .nav-logo-main {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 1.45rem;
+    letter-spacing: 0.08em;
+    color: var(--black);
+  }
+  .nav-logo-sub {
+    font-family: var(--font-body);
+    font-size: 0.46rem;
+    font-weight: 400;
+    letter-spacing: 0.48em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 3px;
+  }
+
+  .nav-links { display: flex; gap: 2.8rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .nav-links a:hover { color: var(--black); border-color: var(--black); }
+
+  .nav-cta {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--black);
+    padding: 0.65rem 1.8rem;
+    text-decoration: none;
+    border: 1px solid var(--black);
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: var(--white); color: var(--black); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--black); transition: all 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--white);
+    z-index: 199;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--black);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .mobile-menu a:hover { opacity: 0.4; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 9rem 2rem 6rem;
+    position: relative;
+    background: var(--white);
+  }
+
+  /* Fine horizontal rules */
+  .hero::before, .hero::after {
+    content: '';
+    position: absolute;
+    left: 3.5rem; right: 3.5rem;
+    height: 1px;
+    background: var(--rule);
+  }
+  .hero::before { top: 7rem; }
+  .hero::after { bottom: 5rem; }
+
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 2.4rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.3s forwards;
+  }
+
+  /* LOGO MARK */
+  .logo-mark {
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    background: var(--black);
+    padding: 3.5rem 5rem 3rem;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .logo-main-text {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: clamp(3.2rem, 10vw, 7.5rem);
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: var(--white);
+    display: block;
+    white-space: nowrap;
+  }
+  .logo-sub-text {
+    font-family: var(--font-body);
+    font-size: clamp(0.52rem, 1.2vw, 0.75rem);
+    font-weight: 400;
+    letter-spacing: 0.55em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    margin-top: 0.55rem;
+    text-align: center;
+  }
+
+  .hero-tagline {
+    font-family: var(--font-fine);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    color: var(--mid);
+    max-width: 420px;
+    margin: 0 auto 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s 1s forwards;
+  }
+
+  .btn-primary {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--black);
+    padding: 1rem 2.8rem;
+    border: 1px solid var(--black);
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--white); color: var(--black); }
+
+  .btn-ghost {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: transparent;
+    padding: 1rem 2.4rem;
+    border: 1px solid var(--rule);
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--black); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+  .hero-scroll .label { color: var(--rule); }
+  .scroll-tick {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--black), transparent);
+    animation: tickPulse 2.4s ease-in-out infinite;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 3.5rem;
+  }
+
+  /* ─── SERVICES ─── */
+  .services {
+    padding: 7rem 0;
+    background: var(--white);
+    border-top: 1px solid var(--rule);
+  }
+  .services-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .services-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+  }
+  .services-note {
+    font-family: var(--font-fine);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--mid);
+    max-width: 240px;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  .services-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .services-table tr {
+    border-top: 1px solid var(--rule);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s, transform 0.5s, background 0.2s;
+  }
+  .services-table tr.visible { opacity: 1; transform: translateY(0); }
+  .services-table tr:last-child { border-bottom: 1px solid var(--rule); }
+  .services-table tr:hover { background: var(--off-white); }
+  .services-table td {
+    padding: 2.2rem 0;
+    vertical-align: middle;
+  }
+  .service-num {
+    font-family: var(--font-fine);
+    font-size: 0.75rem;
+    color: var(--mid);
+    letter-spacing: 0.12em;
+    width: 3rem;
+  }
+  .service-name {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .service-desc {
+    font-size: 0.82rem;
+    color: var(--mid);
+    padding: 0 2rem;
+  }
+  .service-price {
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 400;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .service-arrow {
+    width: 2.5rem;
+    text-align: right;
+    color: var(--rule);
+    font-size: 1.1rem;
+    transition: color 0.2s, transform 0.2s;
+  }
+  .services-table tr:hover .service-arrow { color: var(--black); transform: translateX(4px); }
+
+  /* ─── SPLIT BANNER ─── */
+  .banner {
+    background: var(--black);
+    color: var(--white);
+    padding: 5rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner::before {
+    content: 'FADED UP';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-family: var(--font-serif);
+    font-size: clamp(5rem, 18vw, 14rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+    pointer-events: none;
+  }
+  .banner-quote {
+    font-family: var(--font-fine);
+    font-style: italic;
+    font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+    font-weight: 300;
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s, transform 0.9s;
+  }
+  .banner-quote.visible { opacity: 1; transform: translateY(0); }
+  .banner-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-top: 1.8rem;
+    opacity: 0;
+    transition: opacity 0.9s 0.3s;
+  }
+  .banner-label.visible { opacity: 1; }
+
+  /* ─── BOOKING ─── */
+  .booking {
+    padding: 7rem 0;
+    background: var(--off-white);
+    border-top: 1px solid var(--rule);
+  }
+  .booking-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 3.5rem;
+  }
+  .booking-header { margin-bottom: 3rem; }
+  .booking-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin: 0.5rem 0 1rem;
+  }
+  .booking-schedule {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+  }
+  .sched-block {
+    border-left: 2px solid var(--black);
+    padding-left: 0.9rem;
+  }
+  .sched-day {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .sched-hours {
+    font-family: var(--font-fine);
+    font-size: 0.95rem;
+    color: var(--black);
+    margin-top: 1px;
+  }
+
+  .booking-form {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 2.5rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  label {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  input, select {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 0.93rem;
+    padding: 0.8rem 1rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+  input:focus, select:focus { border-color: var(--black); }
+  input::placeholder { color: #bbb; }
+  select option { background: var(--white); color: var(--black); }
+  select option:disabled { color: var(--mid); }
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '';
+    position: absolute;
+    right: 1rem; top: 50%;
+    width: 7px; height: 7px;
+    border-right: 1.5px solid var(--black);
+    border-bottom: 1.5px solid var(--black);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .date-hint {
+    font-size: 0.72rem;
+    color: var(--mid);
+    min-height: 1.1em;
+    margin-top: 0.25rem;
+    font-style: italic;
+  }
+  .btn-submit {
+    width: 100%;
+    margin-top: 1.8rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--black);
+    padding: 1.1rem;
+    border: 1px solid var(--black);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-submit:hover:not(:disabled) { background: var(--white); color: var(--black); }
+  .btn-submit:disabled { background: var(--rule); color: var(--mid); border-color: var(--rule); cursor: not-allowed; }
+  input[type="date"] { color-scheme: light; }
+  input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.5; }
+
+  /* ─── CONFIRMATION ─── */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.95);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    backdrop-filter: blur(4px);
+  }
+  .overlay.active { display: flex; }
+  .confirm-box {
+    background: var(--white);
+    border: 1px solid var(--black);
+    padding: 4rem 3rem;
+    text-align: center;
+    max-width: 440px;
+    width: 100%;
+    animation: fadeUp 0.4s ease;
+  }
+  .confirm-icon {
+    width: 48px; height: 48px;
+    border: 1px solid var(--black);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 2rem;
+  }
+  .confirm-icon svg { width: 20px; height: 20px; stroke: var(--black); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .confirm-title {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.8rem;
+  }
+  .confirm-detail {
+    font-size: 0.88rem;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .confirm-detail strong { color: var(--black); font-weight: 500; }
+  .btn-close-confirm {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--black);
+    padding: 0.85rem 2.4rem;
+    border: 1px solid var(--black);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-close-confirm:hover { background: var(--white); color: var(--black); }
+
+  /* ─── IG FLOAT ─── */
+  .ig-float {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 0.65rem 1.1rem 0.65rem 0.85rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .ig-float:hover { border-color: var(--black); box-shadow: 0 4px 20px rgba(0,0,0,0.14); transform: translateY(-2px); }
+  .ig-float svg { width: 18px; height: 18px; stroke: var(--black); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ig-float span { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--mid); transition: color 0.2s; }
+  .ig-float:hover span { color: var(--black); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--white);
+    border-top: 1px solid var(--rule);
+    padding: 3rem 3.5rem;
+  }
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .footer-brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+  }
+  .footer-brand-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 2px;
+  }
+  .footer-col-title {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.8rem;
+  }
+  .footer-address {
+    font-family: var(--font-fine);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--black);
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 0.4rem; }
+  .footer-links a {
+    font-size: 0.82rem;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+  }
+  .footer-links a:hover { color: var(--black); border-color: var(--black); }
+  .footer-bottom {
+    max-width: 1140px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer-copy { font-size: 0.7rem; color: var(--mid); letter-spacing: 0.06em; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes tickPulse {
+    0%, 100% { opacity: 0.2; transform: scaleY(1); }
+    50% { opacity: 0.7; transform: scaleY(1.1); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 860px) {
+    nav { padding: 1.4rem 1.8rem; }
+    nav.scrolled { padding: 1rem 1.8rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero::before, .hero::after { left: 1.8rem; right: 1.8rem; }
+    .hero::before { top: 6rem; }
+    .section-inner { padding: 0 1.8rem; }
+    .services { padding: 5rem 0; }
+    .services-note { text-align: left; }
+    .service-desc { display: none; }
+    .service-arrow { display: none; }
+    .banner { padding: 4rem 1.8rem; }
+    .booking-inner { padding: 0 1.8rem; }
+    .booking-form { padding: 1.8rem 1.4rem; }
+    .form-row-2 { grid-template-columns: 1fr; }
+    footer { padding: 2.5rem 1.8rem; }
+    .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    .ig-float span { display: none; }
+    .ig-float { padding: 0.7rem; border-radius: 0; }
+  }
+  @media (max-width: 480px) {
+    .logo-main-text { font-size: clamp(2.4rem, 16vw, 4rem); }
+    .logo-mark { padding: 2.2rem 2.5rem 1.8rem; }
+    .hero-actions { flex-direction: column; align-items: center; width: 100%; }
+    .btn-primary, .btn-ghost { width: 100%; text-align: center; }
+    .booking-schedule { flex-direction: column; }
+    .confirm-box { padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">
+    <span class="nav-logo-main">Faded Up</span>
+    <span class="nav-logo-sub">Men's Salon</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#reservas">Reservas</a></li>
+    <li><a href="https://www.instagram.com/maveriickalejoo__" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+  <a href="#reservas" class="nav-cta">Reservar</a>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+  <a href="#servicios" onclick="closeMobile()">Servicios</a>
+  <a href="#reservas" onclick="closeMobile()">Reservas</a>
+  <a href="https://www.instagram.com/maveriickalejoo__" target="_blank" rel="noopener" onclick="closeMobile()">Instagram</a>
+  <a href="#reservas" onclick="closeMobile()">Reservar</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <p class="hero-eyebrow">Las Palmas de Gran Canaria</p>
+
+  <div class="logo-mark">
+    <span class="logo-main-text">FADED UP</span>
+    <span class="logo-sub-text">Men's Salon</span>
+  </div>
+
+  <p class="hero-tagline">El arte del corte perfecto, a tu medida.</p>
+
+  <div class="hero-actions">
+    <a href="#reservas" class="btn-primary">Reservar Cita</a>
+    <a href="#servicios" class="btn-ghost">Ver Servicios</a>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-tick"></div>
+    <span class="label">scroll</span>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="section-inner">
+    <div class="services-top">
+      <div>
+        <span class="label">Tarifas</span>
+        <h2 class="services-heading">Servicios</h2>
+      </div>
+      <p class="services-note">Calidad sin complicaciones. Precio justo, resultado impecable.</p>
+    </div>
+
+    <table class="services-table" aria-label="Lista de servicios y precios">
+      <tbody>
+        <tr id="svc1">
+          <td class="service-num">01</td>
+          <td class="service-name">Corte de Pelo</td>
+          <td class="service-desc">Corte clásico con acabado limpio y preciso</td>
+          <td class="service-price">5 €</td>
+          <td class="service-arrow">→</td>
+        </tr>
+        <tr id="svc2">
+          <td class="service-num">02</td>
+          <td class="service-name">Corte y Barba</td>
+          <td class="service-desc">Corte completo más perfilado y arreglo de barba</td>
+          <td class="service-price">7 €</td>
+          <td class="service-arrow">→</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- BANNER QUOTE -->
+<section class="banner">
+  <p class="banner-quote" id="bannerQuote">"No se trata solo de cómo te ves — se trata de cómo te sientes cuando sales por esa puerta."</p>
+  <p class="banner-label" id="bannerLabel">— La filosofía Fade Up</p>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="reservas">
+  <div class="booking-inner">
+    <div class="booking-header">
+      <span class="label">Sistema de citas</span>
+      <h2 class="booking-title">Reserva tu momento</h2>
+      <p style="font-size: 0.82rem; color: var(--mid); margin-bottom: 1.4rem;">
+        Calle Ibiza, 35013 · Las Palmas de Gran Canaria
+      </p>
+      <div class="booking-schedule">
+        <div class="sched-block">
+          <p class="sched-day">Lun – Vie</p>
+          <p class="sched-hours">09:00–13:00 · 21:00–23:00</p>
+        </div>
+        <div class="sched-block">
+          <p class="sched-day">Sáb – Dom</p>
+          <p class="sched-hours">10:00–23:00</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="clientName">Nombre</label>
+          <input type="text" id="clientName" placeholder="Tu nombre completo" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="clientPhone">Teléfono</label>
+          <input type="tel" id="clientPhone" placeholder="+34 600 000 000" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="appointmentDate">Fecha</label>
+          <input type="date" id="appointmentDate">
+          <p class="date-hint" id="dateHint"></p>
+        </div>
+        <div class="form-group">
+          <label for="appointmentTime">Hora</label>
+          <div class="select-wrap">
+            <select id="appointmentTime" disabled>
+              <option value="" disabled selected>Primero elige una fecha</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <button class="btn-submit" id="submitBtn" disabled onclick="submitBooking()">
+        Confirmar Reserva
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Faded Up</div>
+      <div class="footer-brand-sub">Men's Salon</div>
+    </div>
+    <div>
+      <p class="footer-col-title">Dónde estamos</p>
+      <address class="footer-address" style="font-style: normal;">
+        Calle Ibiza<br>
+        35013 Las Palmas<br>
+        de Gran Canaria
+      </address>
+    </div>
+    <div>
+      <p class="footer-col-title">Contacto</p>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/maveriickalejoo__" target="_blank" rel="noopener">@maveriickalejoo__</a>
+        <a href="#reservas">Reservar cita online</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Faded Up Men's Salon · Las Palmas de Gran Canaria</p>
+    <p class="footer-copy">Calle Ibiza, 35013</p>
+  </div>
+</footer>
+
+<!-- INSTAGRAM FLOAT -->
+<a href="https://www.instagram.com/maveriickalejoo__" target="_blank" rel="noopener" class="ig-float" aria-label="Síguenos en Instagram">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+    <circle cx="12" cy="12" r="4"/>
+    <circle cx="17.5" cy="6.5" r="1.2" fill="#000" stroke="none"/>
+  </svg>
+  <span>@maveriickalejoo__</span>
+</a>
+
+<!-- CONFIRMATION OVERLAY -->
+<div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-box">
+    <div class="confirm-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2 class="confirm-title" id="confirmTitle">Cita Reservada</h2>
+    <p class="confirm-detail" id="confirmDetail"></p>
+    <button class="btn-close-confirm" onclick="closeConfirm()">Perfecto, gracias</button>
+  </div>
+</div>
+
+<script>
+  /* ── NAV SCROLL ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  /* ── MOBILE MENU ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('#svc1, #svc2, .banner-quote, .banner-label').forEach(el => revealObserver.observe(el));
+  document.querySelectorAll('#svc1, #svc2').forEach((el, i) => { el.style.transitionDelay = `${i * 0.12}s`; });
+
+  /* ── BOOKING ENGINE ── */
+  const STORAGE_KEY = 'fadeup_v2_appointments';
+
+  function getBookings() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch { return {}; }
+  }
+
+  function saveBooking(date, time, name, phone) {
+    const b = getBookings();
+    if (!b[date]) b[date] = {};
+    b[date][time] = { name, phone, ts: new Date().toISOString() };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(b));
+  }
+
+  function isSlotTaken(date, time) {
+    const b = getBookings();
+    return !!(b[date] && b[date][time]);
+  }
+
+  function buildSlots(dateStr) {
+    const day = new Date(dateStr + 'T12:00:00').getDay();
+    const isWeekend = day === 0 || day === 6;
+    const slots = [];
+
+    function addRange(startH, endH) {
+      for (let h = startH; h < endH; h++) {
+        slots.push(`${String(h).padStart(2,'0')}:00`);
+        slots.push(`${String(h).padStart(2,'0')}:30`);
+      }
+      slots.push(`${String(endH).padStart(2,'0')}:00`);
+    }
+
+    if (isWeekend) {
+      addRange(10, 23);
+    } else {
+      addRange(9, 13);
+      addRange(21, 23);
+    }
+    return slots;
+  }
+
+  /* DOM refs */
+  const dateInput = document.getElementById('appointmentDate');
+  const timeSelect = document.getElementById('appointmentTime');
+  const submitBtn = document.getElementById('submitBtn');
+  const dateHint = document.getElementById('dateHint');
+  const nameInput = document.getElementById('clientName');
+  const phoneInput = document.getElementById('clientPhone');
+
+  /* Set min date = today */
+  const now = new Date();
+  const todayStr = now.toISOString().split('T')[0];
+  dateInput.min = todayStr;
+
+  const DAY_NAMES = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const MONTH_NAMES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+  dateInput.addEventListener('change', populateSlots);
+  timeSelect.addEventListener('change', checkForm);
+  nameInput.addEventListener('input', checkForm);
+  phoneInput.addEventListener('input', checkForm);
+
+  function populateSlots() {
+    const val = dateInput.value;
+    if (!val) return;
+
+    const d = new Date(val + 'T12:00:00');
+    const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+    const dayName = DAY_NAMES[d.getDay()];
+
+    dateHint.textContent = isWeekend
+      ? `${dayName} — 10:00 a 23:00`
+      : `${dayName} — 09:00–13:00 y 21:00–23:00`;
+
+    const slots = buildSlots(val);
+    timeSelect.innerHTML = '<option value="" disabled selected>Selecciona una hora</option>';
+
+    let freeCount = 0;
+    slots.forEach(slot => {
+      const taken = isSlotTaken(val, slot);
+      const opt = document.createElement('option');
+      opt.value = slot;
+      opt.textContent = taken ? `${slot} · No disponible` : slot;
+      opt.disabled = taken;
+      if (taken) opt.style.color = '#bbb';
+      timeSelect.appendChild(opt);
+      if (!taken) freeCount++;
+    });
+
+    timeSelect.disabled = false;
+
+    if (freeCount === 0) {
+      dateHint.textContent += ' · Día completo';
+    }
+
+    timeSelect.value = '';
+    checkForm();
+  }
+
+  function checkForm() {
+    const ok = nameInput.value.trim() &&
+                phoneInput.value.trim() &&
+                dateInput.value &&
+                timeSelect.value;
+    submitBtn.disabled = !ok;
+  }
+
+  /* ── TELEGRAM CONFIG ── */
+  const TG_TOKEN = '8665518169:AAF-jifHDHC56nZn6Ijb6MBSotky8S95zM8';
+  const TG_CHAT  = '7432226985';
+
+  async function sendToTelegram(name, phone, friendlyDate, time) {
+    const text =
+      `🗓 Nueva Reserva - Faded Up\n\n` +
+      `👤 Nombre: ${name}\n` +
+      `📞 Telefono: ${phone}\n` +
+      `📅 Fecha: ${friendlyDate}\n` +
+      `🕐 Hora: ${time}h\n\n` +
+      `📍 Calle Ibiza, 35013 - Las Palmas`;
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TG_CHAT, text })
+      });
+      const data = await res.json();
+      if (!data.ok) console.warn('Telegram error:', data);
+    } catch (e) {
+      console.warn('Telegram notify failed:', e);
+    }
+  }
+
+  async function submitBooking() {
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+    const date = dateInput.value;
+    const time = timeSelect.value;
+
+    if (isSlotTaken(date, time)) {
+      alert('Esta franja acaba de ser ocupada. Por favor, elige otra hora.');
+      populateSlots();
+      return;
+    }
+
+    /* Disable button while sending */
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando…';
+
+    saveBooking(date, time, name, phone);
+
+    const d = new Date(date + 'T12:00:00');
+    const friendlyDate = `${DAY_NAMES[d.getDay()]} ${d.getDate()} de ${MONTH_NAMES[d.getMonth()]}`;
+
+    await sendToTelegram(name, phone, friendlyDate, time);
+
+    document.getElementById('confirmDetail').innerHTML =
+      `<strong>${name}</strong>, te esperamos el<br>` +
+      `<strong>${friendlyDate}</strong> a las <strong>${time}h</strong>.<br><br>` +
+      `Calle Ibiza, 35013 · Las Palmas de Gran Canaria<br><br>` +
+      `¿Necesitas cambiar tu cita? Escríbenos por Instagram.`;
+
+    document.getElementById('confirmOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    /* Reset form */
+    nameInput.value = '';
+    phoneInput.value = '';
+    dateInput.value = '';
+    timeSelect.innerHTML = '<option value="" disabled selected>Primero elige una fecha</option>';
+    timeSelect.disabled = true;
+    dateHint.textContent = '';
+    submitBtn.textContent = 'Confirmar Reserva';
+    submitBtn.disabled = true;
+  }
+
+  function closeConfirm() {
+    document.getElementById('confirmOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('confirmOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeConfirm();
+  });
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeConfirm(); });
+</script>
+</body>
+</html>
